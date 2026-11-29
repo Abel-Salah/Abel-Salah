@@ -1,8 +1,9 @@
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router";
 import { useEffect, useState } from "react";
 import { ArrowRight, Plus, X } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
+import EliasAuthorHero from "@/components/ui/elias-author-hero";
 import StatCounter from "@/components/StatCounter";
 import Testimonials from "@/components/Testimonials";
 import { workCanonicalByLocale } from "@/data/workLocales";
@@ -22,9 +23,6 @@ const Index = ({ locale = "fr" }: IndexProps) => {
   const [showIntroCard, setShowIntroCard] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const content = homeContent[locale];
-  const prefersReducedMotion = useReducedMotion();
-  const { scrollY } = useScroll();
-  const ribbonsParallax = useTransform(scrollY, [0, 900], [0, 110]);
 
   useEffect(() => {
     if (sessionStorage.getItem("abel-intro-card-seen") === "true") return;
@@ -65,91 +63,7 @@ const Index = ({ locale = "fr" }: IndexProps) => {
         breadcrumbs={[{ name: content.breadcrumb, path: content.canonical }]}
       />
 
-      <section className="relative min-h-screen px-4 md:px-6 pt-28 pb-12 overflow-hidden">
-        <div className="home-hero-backdrop absolute inset-0" />
-        <motion.div
-          style={{ y: prefersReducedMotion ? 0 : ribbonsParallax, rotate: -34 }}
-          className="absolute right-[-8vw] top-0 h-[72vh] w-[58vw] overflow-hidden opacity-90 blur-[0.2px]"
-        >
-          <motion.div
-            initial={{ x: 90, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 1.4, ease: "easeOut" }}
-            className="home-hero-ribbons h-full w-full shadow-[0_0_120px_rgba(37,99,235,0.45)]"
-          />
-        </motion.div>
-        <div className="home-hero-grain pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-background to-transparent" />
-
-        <div className="container relative mx-auto min-h-[calc(100vh-8rem)]">
-          <div className="grid min-h-[calc(100vh-8rem)] grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-9">
-              <motion.div
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, ease: "easeOut" }}
-                className="max-w-6xl">
-                <div className="mb-8 flex items-center gap-3 text-muted-foreground">
-                  <span className="h-3 w-3 rounded-full bg-[#ffa600] shadow-[0_0_28px_rgba(255,166,0,0.8)]" />
-                  <span className="label-mono text-xs uppercase tracking-[0.18em]">{content.eyebrow}</span>
-                </div>
-                <h1 className="heading-display text-[clamp(3rem,12.5vw,11rem)] uppercase leading-[0.76] tracking-[-0.07em] mb-8">
-                  {content.heroTop}
-                  <span className="text-primary">{" *"}</span>
-                  <br />
-                  {content.heroBottom}
-                </h1>
-              </motion.div>
-
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.25 }}
-                className="text-xl md:text-2xl text-foreground max-w-xl leading-relaxed mb-12">
-                {content.intro}
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.45 }}
-                className="flex flex-col items-start gap-4">
-
-                <a
-                  href={TIDYCAL_BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackConversionEvent("book_call_click", `home_hero_${locale}`, TIDYCAL_BOOKING_URL)
-                  }
-                  className="cta-glow inline-flex items-center gap-4 rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground hover:gap-6 transition-all group">
-
-                  {content.primaryCta}
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
-                </a>
-                <p className="label-mono text-xs uppercase tracking-wider text-muted-foreground">
-                  {content.ctaNote}
-                </p>
-              </motion.div>
-            </div>
-          </div>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95, x: 40 }}
-          animate={{ opacity: 1, scale: 1, x: 0 }}
-          transition={{ duration: 1, delay: 0.3 }}
-          className="hidden lg:block absolute bottom-0 right-[4%] w-[34%] max-w-[560px]">
-          <img
-            alt={content.portraitAlt}
-            className="w-full object-contain drop-shadow-[0_35px_80px_rgba(0,0,0,0.65)]"
-            src="/lovable-uploads/25c961c5-9b15-45eb-9b03-efab8873db58.webp"
-            width={1070}
-            height={1604}
-            fetchPriority="high"
-            decoding="async"
-          />
-        </motion.div>
+      <EliasAuthorHero key={locale} locale={locale} />
 
         {showIntroCard && (
           <motion.div
@@ -197,7 +111,6 @@ const Index = ({ locale = "fr" }: IndexProps) => {
             </a>
           </motion.div>
         )}
-      </section>
 
       <section className="py-24 px-4 md:px-6 border-t border-border">
         <div className="container mx-auto">
