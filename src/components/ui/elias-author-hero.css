@@ -66,7 +66,7 @@
   filter: drop-shadow(0 20px 35px hsl(var(--background) / 0.18));
 }
 
-.elias-intro {
+.elias-intro-column {
   position: absolute;
   z-index: 3;
   top: 322px;
@@ -227,8 +227,8 @@
 .elias-note-signature { margin-top: 8px; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 34px; color: hsl(var(--foreground)); }
 .elias-note-footer { margin-top: 15px; padding-top: 12px; border-top: 1px solid hsl(var(--border)); font-size: 8px; color: hsl(var(--muted-foreground)); text-transform: uppercase; letter-spacing: 0.06em; }
 
-.elias-footer { position: absolute; z-index: 3; left: 0; right: 0; bottom: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-.elias-footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; max-width: 29%; font-size: 12px; }
+.elias-footer { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-top: 24px; }
+.elias-footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 12px; }
 .elias-footer a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }
 .elias-footer nav > span { color: hsl(var(--primary)); }
 .elias-footer > p { font-size: 8px; letter-spacing: 0.09em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
@@ -239,7 +239,7 @@
 .elias-book-toggle:focus-visible { outline-offset: -5px; }
 
 @media (min-width: 1024px) and (max-width: 1199px) {
-  .elias-intro { width: 250px; }
+  .elias-intro-column { width: 250px; }
   .elias-headline { font-size: 27px; }
   .elias-portrait { left: 27%; height: calc(100% - 130px); }
   .elias-note { width: 26%; padding: 20px; }
@@ -249,22 +249,22 @@
 
 @media (max-width: 1023px) {
   .elias-hero { padding: 112px 24px 32px; }
-  .elias-stage { height: auto; min-height: 0; max-height: none; display: grid; grid-template-columns: 1fr 1fr; gap: 36px 28px; }
-  .elias-name { position: relative; grid-column: 1 / -1; height: 90cqw; transform: none !important; }
+  .elias-stage { height: auto; min-height: 0; max-height: none; display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: 'name name' 'intro feature' 'intro note' 'footer footer'; gap: 36px 28px; }
+  .elias-name { position: relative; grid-area: name; height: 90cqw; transform: none !important; }
   .elias-name-first { top: 0; font-size: 37cqw; }
   .elias-name-last { top: 31cqw; font-size: 30cqw; }
   .elias-portrait { top: 16cqw; bottom: auto; left: 21%; height: 74cqw; }
-  .elias-intro { position: relative; top: auto; width: auto; }
-  .elias-feature { position: relative; top: auto; right: auto; width: 100%; max-width: none; align-self: start; }
-  .elias-note { position: relative; grid-column: 2; top: auto; width: 100%; max-width: none; margin-top: -55px; }
-  .elias-footer { position: relative; grid-column: 1 / -1; bottom: auto; flex-wrap: wrap; }
-  .elias-footer nav { max-width: none; }
+  .elias-intro-column { display: contents; }
+  .elias-intro { grid-area: intro; }
+  .elias-feature { position: relative; grid-area: feature; top: auto; right: auto; width: 100%; max-width: none; align-self: start; }
+  .elias-note { position: relative; grid-area: note; top: auto; width: 100%; max-width: none; }
+  .elias-footer { grid-area: footer; margin-top: 0; }
 }
 
 @media (max-width: 639px) {
   .elias-hero { padding: 112px 20px 28px; }
-  .elias-stage { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .elias-name { grid-column: 1; height: 100cqw; }
+  .elias-stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'name' 'intro' 'feature' 'note' 'footer'; gap: 32px; }
+  .elias-name { height: 100cqw; }
   .elias-name-first { font-size: 38cqw; }
   .elias-name-last { top: 34cqw; font-size: 31cqw; }
   .elias-portrait { top: 17cqw; left: 18%; height: 83cqw; }
@@ -273,10 +273,9 @@
   .elias-description { max-width: 40ch; }
   .elias-booking { margin-top: 20px; font-size: 14px; }
   .elias-booking-note { font-size: 9px; }
-  .elias-feature { grid-column: 1; }
   .elias-book-frame { height: 230px; }
-  .elias-note { grid-column: 1; margin: 5px 6px 0; width: calc(100% - 12px); transform: rotate(2deg); min-height: 230px; }
-  .elias-footer { grid-column: 1; gap: 6px; }
+  .elias-note { margin: 5px 6px 0; width: calc(100% - 12px); transform: rotate(2deg); min-height: 230px; }
+  .elias-footer { gap: 6px; }
   .elias-footer nav { flex-wrap: wrap; }
   .elias-footer > p { width: 100%; }
 }

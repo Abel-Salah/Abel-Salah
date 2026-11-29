@@ -100,23 +100,34 @@ export default function EliasAuthorHero({ locale = "fr" }: { locale?: HomeLocale
           <span className="elias-name-last">SALAH</span>
         </motion.div>
 
-        <div className="elias-intro">
-          <p className="elias-roles label-mono">{copy.roles}</p>
-          <h2 className="elias-headline">
-            {copy.headline.map((line) => <span key={line}>{line}</span>)}
-          </h2>
-          <div className="elias-rule" aria-hidden="true" />
-          <p className="elias-description">{content.intro}</p>
-          <a
-            className="elias-booking cta-glow"
-            href={TIDYCAL_BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackConversionEvent("book_call_click", `home_hero_${locale}`, TIDYCAL_BOOKING_URL)}
-          >
-            {content.primaryCta}<ArrowUpRight size={18} aria-hidden="true" />
-          </a>
-          <p className="elias-booking-note label-mono">{content.ctaNote}</p>
+        <div className="elias-intro-column">
+          <div className="elias-intro">
+            <p className="elias-roles label-mono">{copy.roles}</p>
+            <h2 className="elias-headline">
+              {copy.headline.map((line) => <span key={line}>{line}</span>)}
+            </h2>
+            <div className="elias-rule" aria-hidden="true" />
+            <p className="elias-description">{content.intro}</p>
+            <a
+              className="elias-booking cta-glow"
+              href={TIDYCAL_BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackConversionEvent("book_call_click", `home_hero_${locale}`, TIDYCAL_BOOKING_URL)}
+            >
+              {content.primaryCta}<ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+            <p className="elias-booking-note label-mono">{content.ctaNote}</p>
+          </div>
+
+          <div className="elias-footer">
+            <nav aria-label={copy.social}>
+              <a href="https://www.linkedin.com/in/abel-salah/" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={13} aria-hidden="true" /></a>
+              <span aria-hidden="true">/</span>
+              <Link to={`${prefix}/work`}>{copy.work} <ArrowUpRight size={13} aria-hidden="true" /></Link>
+            </nav>
+            <p className="label-mono">{copy.location}</p>
+          </div>
         </div>
 
         <motion.div className="elias-portrait" style={{ x: reduceMotion ? 0 : portraitX }}>
@@ -182,14 +193,7 @@ export default function EliasAuthorHero({ locale = "fr" }: { locale?: HomeLocale
           <p className="elias-note-footer label-mono">{copy.signature}</p>
         </aside>
 
-        <div className="elias-footer">
-          <nav aria-label={copy.social}>
-            <a href="https://www.linkedin.com/in/abel-salah/" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={13} aria-hidden="true" /></a>
-            <span aria-hidden="true">/</span>
-            <Link to={`${prefix}/work`}>{copy.work} <ArrowUpRight size={13} aria-hidden="true" /></Link>
-          </nav>
-          <p className="label-mono">{copy.location}</p>
-        </div>
+
       </div>
     </section>
   );
