@@ -58,7 +58,8 @@ test("deduplicates replays even when storage throws, and bounds persisted state"
   assert.equal(claimBookingEvent(first, broken), true);
   assert.equal(claimBookingEvent(first, broken), false);
   const second = await bookingEventId("20002");
-  assert.equal(claimBookingEvent(second, { getItem: () => JSON.stringify([{ id: second, at: Date.now() }]), setItem: () => {} }), false);
+  const now = Date.now();
+  assert.equal(claimBookingEvent(second, { getItem: () => JSON.stringify([{ id: second, at: now }]), setItem: () => {} }, now), false);
   assert.equal(claimBookingEvent("not-an-event-id", null), false);
   let stored = "[]";
   const storage = { getItem: () => stored, setItem: (_key, value) => { stored = value; } };
